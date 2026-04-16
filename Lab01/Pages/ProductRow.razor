@@ -1,0 +1,27 @@
+@using SharedDtos.DTOs
+
+<tr>
+    <td>@Product.Name</td>
+    <td>@Product.Price.ToString("C")</td>
+    <td>
+        <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-primary" @onclick="ViewDetails">View Details</button>
+            <button class="btn btn-sm btn-danger" @onclick="Delete">Delete</button>
+        </div>
+    </td>
+</tr>
+
+@code {
+    [Parameter, EditorRequired]
+    public ProductDto Product { get; set; } = default!;
+
+    [Parameter]
+    public EventCallback<int> OnViewDetails { get; set; }
+
+    [Parameter]
+    public EventCallback<int> OnDelete { get; set; }
+
+    private Task ViewDetails() => OnViewDetails.InvokeAsync(Product.Id);
+
+    private Task Delete() => OnDelete.InvokeAsync(Product.Id);
+}

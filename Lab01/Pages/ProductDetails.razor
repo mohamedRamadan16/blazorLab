@@ -1,0 +1,67 @@
+@page "/products/{Id:int}"
+
+<PageTitle>Product Details</PageTitle>
+
+<h3>Product Details</h3>
+
+@if (product is null)
+{
+    <div class="alert alert-warning">
+        Product was not found.
+    </div>
+    <a class="btn btn-secondary" href="/first">Back to products</a>
+}
+else
+{
+    <div class="row g-4">
+        <div class="col-md-5">
+            <div class="card">
+                <img src="@product.ImageUrl" class="card-img-top" alt="@product.Name" style="height:260px;object-fit:cover;" />
+                <div class="card-body">
+                    <h5 class="card-title">@product.Name</h5>
+                    <p class="card-text mb-1"><strong>Id:</strong> @product.Id</p>
+                    <p class="card-text mb-1"><strong>Price:</strong> @product.Price.ToString("C")</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-7">
+            <EditForm Model="editableProduct" OnValidSubmit="SaveProduct">
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name</label>
+                    <InputText id="name" class="form-control" @bind-Value="editableProduct.Name" />
+                </div>
+
+                <div class="mb-3">
+                    <label for="price" class="form-label">Price</label>
+                    <InputNumber id="price" class="form-control" @bind-Value="editableProduct.Price" />
+                </div>
+
+                <div class="mb-3">
+                    <label for="imageUrl" class="form-label">Image Url</label>
+                    <InputText id="imageUrl" class="form-control" @bind-Value="editableProduct.ImageUrl" />
+                </div>
+
+                <div class="mb-3">
+                    <label for="categoryId" class="form-label">Category</label>
+                    <select id="categoryId" class="form-select" @bind="editableProduct.CategoryId">
+                        @foreach (var category in categories)
+                        {
+                            <option value="@category.Id">@category.Name</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-success">Save</button>
+                    <a class="btn btn-outline-secondary" href="/first">Back</a>
+                </div>
+            </EditForm>
+
+            @if (!string.IsNullOrWhiteSpace(statusMessage))
+            {
+                <div class="alert alert-info mt-3">@statusMessage</div>
+            }
+        </div>
+    </div>
+}

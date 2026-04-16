@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Lab01/Lab01.csproj" />
+  <Project Path="Lab01.Api/Lab01.Api.csproj" />
+  <Project Path="SharedDtos/SharedDtos.csproj" />
+</Solution>

@@ -1,0 +1,34 @@
+@page "/first"
+
+<PageTitle>First</PageTitle>
+
+<h3>E-Commerce</h3>
+
+<div class="mb-3">
+    <label for="categorySelect" class="form-label">Category</label>
+    <select id="categorySelect" class="form-select" @bind="selectedCategoryId" @bind:event="onchange">
+        <option value="0">All Products</option>
+        @foreach (var category in categories)
+        {
+            <option value="@category.Id">@category.Name</option>
+        }
+    </select>
+</div>
+
+<p><strong>Description:</strong> @(selectedCategoryId == 0 ? "Showing products from all categories." : SelectedCategory?.Description)</p>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in FilteredProducts)
+        {
+            <ProductRow Product="product" OnViewDetails="NavigateToDetails" OnDelete="DeleteProductAsync" />
+        }
+    </tbody>
+</table>
